@@ -1,1 +1,232 @@
+#include <stdio.h>
+#include <string.h>
 
+#define MAX 50
+#define MAX_DAYS 100
+
+// Structure to store student details
+struct Student
+{
+    char name[50];
+    int rollNo;
+    char phone[15];
+    char messPlan[15];
+
+    // Attendance for every day
+    int breakfast[MAX_DAYS];
+    int lunch[MAX_DAYS];
+    int dinner[MAX_DAYS];
+
+    float dailyRate;
+    float totalAmount;
+};
+
+int main()
+{
+    struct Student s[MAX];
+
+    int n, days, i, d;
+    int bCount, lCount, dCount;
+    float grandTotal = 0;
+
+    printf("\nEnter number of students (Maximum 50): ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > MAX)
+    {
+        printf("Invalid number of students!\n");
+        return 0;
+    }
+
+    printf("Enter number of days (Maximum 100): ");
+    scanf("%d", &days);
+
+    if (days <= 0 || days > MAX_DAYS)
+    {
+        printf("Invalid number of days!\n");
+        return 0;
+    }
+
+    // Input student details
+    for (i = 0; i < n; i++)
+    {
+        printf("\n----------------------------------------\n");
+        printf("       STUDENT %d DETAILS\n", i + 1);
+        printf("----------------------------------------\n");
+
+        printf("Enter Name: ");
+        scanf(" %49[^\n]", s[i].name);
+
+        printf("Enter Roll Number: ");
+        scanf("%d", &s[i].rollNo);
+
+        printf("Enter Phone Number: ");
+        scanf("%14s", s[i].phone);
+
+        printf("Enter Mess Plan (Veg/NonVeg): ");
+        scanf("%14s", s[i].messPlan);
+
+        printf("Enter Per Day Meal Rate: ");
+        scanf("%f", &s[i].dailyRate);
+
+        s[i].totalAmount = 0;
+
+        // Input attendance for every day
+        for (d = 0; d < days; d++)
+        {
+            printf("\nDay %d Attendance\n", d + 1);
+
+            // Breakfast attendance
+            do
+            {
+                printf("Breakfast (1 = Ate, 0 = Not Ate): ");
+                scanf("%d", &s[i].breakfast[d]);
+
+                if (s[i].breakfast[d] != 0 &&
+                    s[i].breakfast[d] != 1)
+                {
+                    printf("Enter only 0 or 1!\n");
+                }
+
+            } while (s[i].breakfast[d] != 0 &&
+                     s[i].breakfast[d] != 1);
+
+            // Lunch attendance
+            do
+            {
+                printf("Lunch (1 = Ate, 0 = Not Ate): ");
+                scanf("%d", &s[i].lunch[d]);
+
+                if (s[i].lunch[d] != 0 &&
+                    s[i].lunch[d] != 1)
+                {
+                    printf("Enter only 0 or 1!\n");
+                }
+
+            } while (s[i].lunch[d] != 0 &&
+                     s[i].lunch[d] != 1);
+
+            // Dinner attendance
+            do
+            {
+                printf("Dinner (1 = Ate, 0 = Not Ate): ");
+                scanf("%d", &s[i].dinner[d]);
+
+                if (s[i].dinner[d] != 0 &&
+                    s[i].dinner[d] != 1)
+                {
+                    printf("Enter only 0 or 1!\n");
+                }
+
+            } while (s[i].dinner[d] != 0 &&
+                     s[i].dinner[d] != 1);
+
+            // Calculate daily mess bill
+            if (s[i].breakfast[d] == 0 &&
+                s[i].lunch[d] == 0 &&
+                s[i].dinner[d] == 0)
+            {
+                s[i].totalAmount += 0;
+            }
+            else
+            {
+                s[i].totalAmount += s[i].dailyRate;
+            }
+        }
+
+        grandTotal += s[i].totalAmount;
+    }
+
+    // Display final mess bill report
+    printf("\n\n========================================\n");
+    printf("          HOSTEL MESS BILL REPORT\n");
+    printf("========================================\n");
+
+    for (i = 0; i < n; i++)
+    {
+        bCount = 0;
+        lCount = 0;
+        dCount = 0;
+
+        printf("\n----------------------------------------\n");
+        printf("STUDENT %d DETAILS\n", i + 1);
+        printf("----------------------------------------\n");
+
+        printf("Name              : %s\n", s[i].name);
+        printf("Roll Number       : %d\n", s[i].rollNo);
+        printf("Phone Number      : %s\n", s[i].phone);
+        printf("Mess Plan         : %s\n", s[i].messPlan);
+        printf("Per Day Meal Rate : Rs. %.2f\n", s[i].dailyRate);
+
+        printf("\n          DAILY MEAL ATTENDANCE\n");
+        printf("----------------------------------------\n");
+
+        // Separate checking of all meals
+        for (d = 0; d < days; d++)
+        {
+            printf("\nDay %d:\n", d + 1);
+
+            // Check breakfast
+            if (s[i].breakfast[d] == 1)
+            {
+                printf("Breakfast : Ate\n");
+                bCount++;
+            }
+            else
+            {
+                printf("Breakfast : Not Ate\n");
+            }
+
+            // Check lunch
+            if (s[i].lunch[d] == 1)
+            {
+                printf("Lunch     : Ate\n");
+                lCount++;
+            }
+            else
+            {
+                printf("Lunch     : Not Ate\n");
+            }
+
+            // Check dinner
+            if (s[i].dinner[d] == 1)
+            {
+                printf("Dinner    : Ate\n");
+                dCount++;
+            }
+            else
+            {
+                printf("Dinner    : Not Ate\n");
+            }
+        }
+
+        printf("\n----------------------------------------\n");
+        printf("          MEAL SUMMARY\n");
+        printf("----------------------------------------\n");
+
+        printf("Breakfast Eaten : %d days\n", bCount);
+        printf("Lunch Eaten     : %d days\n", lCount);
+        printf("Dinner Eaten    : %d days\n", dCount);
+
+        printf("Total Days      : %d\n", days);
+
+        printf("\nTotal Mess Bill : Rs. %.2f\n",
+               s[i].totalAmount);
+
+        printf("----------------------------------------\n");
+    }
+
+    // Final collection report
+    printf("\n========================================\n");
+    printf("          FINAL COLLECTION REPORT\n");
+    printf("========================================\n");
+
+    printf("Total Students        : %d\n", n);
+    printf("Total Billing Days    : %d\n", days);
+    printf("Total Mess Collection : Rs. %.2f\n",
+           grandTotal);
+
+    printf("========================================\n");
+
+    return 0;
+}
