@@ -13,9 +13,12 @@ int conversion_seconds();
 int palindrome();
 int conditional_statements();
 int sum_ofNnum();
+int validate_password();
+float quadrant_cartesian_plane();
 int factorial_ofnum();
 int addnum_until_enter0();
 int multiplication_table();
+int divisors_num();
 int primenum_bw2num();
 int armstrong_number();
 int strong_number();
@@ -27,6 +30,28 @@ int squares_of_evennum();
 int prime_composite_count();
 int add2_1Darray();
 int reverse_1Darray();
+int insert_element_1Darray();
+int delete_element_1Darray();
+int linear_search();
+int binary_search();
+int avg_1Darray();
+int bubble_sort();
+int selection_sort();
+int second_max_min_1Darrray();
+int count_even_oddelements_1Darray();
+int count_positive_negative_zero_elements_1Darray();
+int frquency_of_element_1Darrray();
+int frquency_of_every_element_1Darrray();
+int replace_all_negative_with0_1Darray();
+int input_output_2Darray();
+int avg_allelements_2Darray();
+int smallest_largest_2Darray();
+int count_even_oddelements_1Darray();
+int count_positive_negative_zero_elements_1Darray();
+int sum_each_row_column_2Darray();
+int patterns1_2darray();
+int patterns2_2darray();
+
 int main(){
     return 0 ;
 }
@@ -243,6 +268,51 @@ int multiplication_table(){
     }
 return 0 ;
 }
+int validate_password(){
+      int num ,i,key;
+    printf("enter a number:");
+    scanf("%d",&num);
+    printf("enter the password") ;
+    for(i=0 ; i<3 ; i++){
+        scanf("%d",&key);
+        if(key == num){
+            printf("you entered correct password");
+            break ;
+        }    
+    }
+    if(key != num){
+        printf("invalid user , no more attempts left");
+    }
+    
+return 0 ;
+}
+float quadrant_cartesian_plane(){
+    float x , y ;
+    printf("enter the cordinates of the point: ");
+    scanf("%f %f",&x,&y);
+    if(x>0 && y>0){
+        printf(" 1st quadrant");
+    }
+    else if(x>0 && y<0){
+        printf(" 4th quadrant");
+    }
+    else if(x<0 && y<0){
+        printf(" 3rd quadrant");
+    }
+    else if(x<0 && y>0){
+        printf(" 2nd quadrant");
+    }
+    else if( x!= 0 && y==0 ){
+        printf("X axis");
+    }
+    else if(x==0 && y != 0){
+        printf("Y axis");
+    }
+    else{
+        printf("wrong input");
+    }
+    return 0 ;
+}
 int primenum_bw2num(){
     int ul , ll ,prime,i,j ;
     printf("enter the upper and lower limits:");
@@ -263,6 +333,17 @@ int primenum_bw2num(){
         }
     }
      printf("/n");
+return 0 ;
+}
+int divisors_num(){
+    int num, i  ;
+    printf("enter a number:");
+    scanf("%d",&num);
+    for(i = 1 ; i<=num ; i++){
+        if(num%i == 0){
+            printf("%d\n",i);
+        }
+    }
 return 0 ;
 }
 int armstrong_number(){
@@ -452,4 +533,496 @@ int reverse_1Darray(){
         printf("%d",arr[i]);
     }
     return 0;
+}
+int insert_1Darray(){
+    int arr[10],i,n;
+    printf("enter the number of elements in the array:");
+    scanf("%d",&n);
+    printf("enter the elements");
+    for(i=0;i<n;i++){
+        scanf("%d",&arr[i]);
+    }
+    for(i= n-1 ;i >= 2; i-- ){
+        arr[i+1] = arr[i] ; 
+    }
+    arr[2]= 25;
+    n +=1 ;
+    for(i=0;i<n;i++){
+        printf("%d",arr[i]);
+    }
+    return 0;
+}
+int delete_element_1Darray(){
+       int arr[10],i,n;
+    printf("enter the number of elements in the array:");
+    scanf("%d",&n);
+    printf("enter the elements");
+    for(i=0;i<n;i++){
+        scanf("%d",&arr[i]);
+    }
+    for(i=2 ;i <= n-1; i++ ){
+        arr[i] = arr[i+1] ; 
+    }
+    n -=1 ;
+    for(i=0;i<n;i++){
+        printf("%d",arr[i]);
+    }
+    return 0;
+}
+int avg_1Darray(){
+     int arr[10],i,n,sum = 0,avg;
+    printf("enter the number of elements in the array:");
+    scanf("%d",&n);
+    printf("enter the elements");
+    for(i=0;i<n;i++){
+        scanf("%d",&arr[i]);
+    }
+    for(i=0;i<n;i++){
+        sum = sum + arr[i];
+    }
+    avg = sum/n ; 
+    printf("the average of the array is %d",avg);
+    return 0;
+}
+int linear_search(){
+    int arr[20] ,i,n,key,pos , found ;
+    found = 0 ;
+    printf("enter the number of elements:");
+    scanf("%d",&n);
+    printf("enter the elements:");
+    for(i=0 ; i < n; i++){
+        scanf("%d",&arr[i]);
+    }
+    printf("enter the element to be found");
+    scanf("%d",&key);
+    for(i = 0 ; i<n ; i++){
+        if(arr[i] == key){
+            found = 1 ;
+            pos = i+1 ; 
+            break;
+        }
+    }
+    if(found == 1){
+        printf("element %d found at %d",key,pos);
+    }
+    else{
+        printf("element not found");
+    }
+    return 0 ;
+}
+int binary_search(){
+     int arr[20] ,i,n,key,pos ,mid,low =0  ;
+    printf("enter the number of elements:");
+    scanf("%d",&n);
+    printf("enter the elements:");
+    int high = n-1 ;
+    for(i=0 ; i < n; i++){
+        scanf("%d",&arr[i]);
+    }
+    printf("enter the element to be found");
+    scanf("%d",&key);
+    int found = 1 ;
+    while(low<=high){
+        mid = low + (high - low)/2;
+        if(arr[mid] == key){
+            found = 1 ;
+            break ;
+        }  
+        if(arr[mid] < key){
+            low = mid + 1  ;
+        }  
+        if(arr[mid] > key){
+           high = mid-1 ;
+        }  
+    }
+    if(found == 1){
+        printf("the element found at %d",mid);
+    }
+    else{
+        printf("element not found");
+    }
+    return 0 ; 
+}
+int bubble_sort(){
+    int arr[20] , i ,n, j , temp  ; 
+    printf("enter the number of elements:");
+    scanf("%d",&n);
+    printf("enter the elements:");
+    for(i=0 ; i < n; i++){
+        scanf("%d",&arr[i]);
+    }
+    for(i = 0 ; i<n ; i++){
+        for(j= 0 ; j <= n-i-1 ; j++){
+            if(arr[j]>arr[j+1]){
+                temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp ; 
+            }
+        }
+    }
+    for(i=0 ; i < n; i++){
+        printf("%d",arr[i]);
+    }
+    return 0 ;
+}
+int selection_sort(){
+     int arr[20] , i ,n, j , temp  ; 
+    printf("enter the number of elements:");
+    scanf("%d",&n);
+    printf("enter the elements:");
+    for(i=0 ; i < n; i++){
+        scanf("%d",&arr[i]);
+    }
+    for(i=0 ; i < n-1 ;i++){
+        int min_indx = i;
+        for(j= i+1 ; j<n ; j++){
+            if(arr[j]<arr[min_indx]){
+                min_indx = j ;
+            }
+        }
+        if(min_indx != i){
+            temp = arr[i];
+            arr[i] = arr[min_indx];
+            arr[min_indx] = temp ;
+        }
+    }
+    for(i=0 ; i < n; i++){
+        printf("%d",arr[i]);
+    }
+    printf("\n");
+    return 0 ;
+}
+int second_max_min_1Darrray(){
+    int arr[20] , i ,n, j , temp  ; 
+    printf("enter the number of elements:");
+    scanf("%d",&n);
+    printf("enter the elements:");
+    for(i=0 ; i < n; i++){
+        scanf("%d",&arr[i]);
+    }
+    for(i = 0 ; i<n ; i++){
+        for(j= 0 ; j <= n-i-1 ; j++){
+            if(arr[j]>arr[j+1]){
+                temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp ; 
+            }
+        }
+    }
+    for(i=0 ; i < n; i++){
+        printf("%d",arr[i]);
+    }
+    printf("the second largest element is %d",arr[n-2]);
+    printf("the second smallest element is %d",arr[1]);
+    return 0 ;
+}
+int patterns1_2darray(){
+    int arr[20][20] , i ,n , j,num = 1  ;
+    printf("enter the value of number of rows(n):");
+    scanf("%d",&n);
+    for(i=0 ; i<n ; i++){
+        for(j=0; j<1 ; j++){
+            printf("%d %d %d\n",num,num+1,num+2);
+            num += 3;
+        }
+    }
+    return 0 ; 
+}
+int patterns2_2darray(){
+    int arr[20][20] , i ,n , j,num = 1  ;
+    printf("enter the value of number of rows(n):");
+    scanf("%d",&n);
+    for(i=0 ; i<n ; i++){
+        for(j=0; j<1 ; j++){
+            printf("%d %d %d\n",num,num*num,num*num*num);
+            num += 1;
+        }
+    }
+    return 0 ; 
+
+}
+int count_even_oddelements_1Darray(){
+    int i , n , even = 0 , odd = 0 , arr[20] ;
+    printf("enter the number of elements:");
+    scanf("%d",&n);
+    printf("entre the elements of array");
+    for(i= 0 ; i < n ; i++){
+        scanf("%d",&arr[i]);
+    }
+    for(i= 0 ; i < n ; i++){
+        if(arr[i]%2 == 0){
+            even++;
+        }
+        else{
+            odd++;
+        }
+    }
+    printf("the number of odd elements is %d\n",odd);
+    printf("the number of even elements is %d\n",even);
+    return 0 ;
+}
+int count_positive_negative_zero_elements_1Darray(){
+     int i , n , positive = 0 , negative = 0,zero = 0 , arr[20] ;
+    printf("enter the number of elements:");
+    scanf("%d",&n);
+    printf("entre the elements of array");
+    for(i= 0 ; i < n ; i++){
+        scanf("%d",&arr[i]);
+    }
+    for(i= 0 ; i < n ; i++){
+        if(arr[i]>0){
+            positive++;
+        }
+        else if(arr[i]<0){
+            negative++;
+        }
+        else{
+            zero++ ; 
+        }
+    }
+    printf("the number of positive elements is %d\n",positive);
+    printf("the number of negative elements is %d\n",negative);
+    printf("the number of zero elements is %d",zero);
+    return 0 ;
+}
+int frquency_of_element_1Darrray(){
+     int i , n , count= 0,target , arr[20] ;
+    printf("enter the number of elements:");
+    scanf("%d",&n);
+    printf("enter the element to be found:");
+    scanf("%d",&target);
+    printf("entre the elements of array");
+    for(i= 0 ; i < n ; i++){
+        scanf("%d",&arr[i]);
+    }
+    for(i= 0 ; i < n ; i++){
+        if(arr[i]== target){
+            count++ ; 
+        }
+       
+    }
+    if(count != 0){
+        printf("%d is found %d times in the array",target,count);
+    }
+    else{
+            printf("%d not found in the array",target);
+        }
+    return 0 ;
+}
+int frquency_of_every_element_1Darrray(){
+    int arr[] = {10, 20, 20, 10, 10, 20, 5, 20};
+    int n = 8;
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == -1) continue; 
+
+        int count = 1;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[i] == arr[j]) {
+                count++;
+                arr[j] = -1; // Mark duplicate as counted
+            }
+        }
+        printf("%d occurs %d times\n", arr[i], count);
+    }
+    return 0;
+}
+int replace_all_negative_with0_1Darray(){
+    int i , n , even = 0 , odd = 0 , arr[20] ;
+    printf("enter the number of elements:");
+    scanf("%d",&n);
+    printf("entre the elements of array");
+    for(i= 0 ; i < n ; i++){
+        scanf("%d",&arr[i]);
+    }
+    for(i= 0 ; i < n ; i++){
+        if(arr[i]< 0){
+            arr[i] = 0 ;
+        }
+    }
+    for(i= 0 ; i < n ; i++){
+        printf("%d",arr[i]);
+    }
+    return 0 ;
+}
+int input_output_2Darray(){
+    int i , j , arr[20][20] , n , m ;
+    printf("enter the number of rows");
+    scanf("%d",&n); 
+    printf("enter the number of coloumn");
+    scanf("%d",&m);
+    printf("enter the elements");
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            scanf("%d",&arr[i][j]);
+        }
+    }
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            printf("%d \t",arr[i][j]);
+        }
+        printf("\n");
+    }
+    return 0 ;
+}
+int avg_allelements_2Darray(){
+    int i , j , arr[20][20] , n , m , sum = 0;
+    printf("enter the number of rows");
+    scanf("%d",&n); 
+    printf("enter the number of coloumn");
+    scanf("%d",&m);
+    printf("enter the elements");
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            scanf("%d",&arr[i][j]);
+        }
+    }
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            printf("%d \t",arr[i][j]);
+        }
+        printf("\n");
+    }
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            sum += arr[i][j] ; 
+        }
+    }
+    printf("the sum of all elements is %d",sum) ; 
+    return 0 ;
+}
+int smallest_largest_2Darray(){
+    int rows, cols;
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+    int matrix[rows][cols];
+    printf("Enter the elements of the matrix:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+    int min = matrix[0][0];
+    int max = matrix[0][0];
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            if (matrix[i][j] < min) {
+                min = matrix[i][j];
+            }
+            if (matrix[i][j] > max) {
+                max = matrix[i][j];
+            }
+        }
+    }
+    printf("\nSmallest element: %d\n", min);
+    printf("Largest element: %d\n", max);
+    return 0;
+}
+int count_even_oddelements_1Darray(){
+     int i , j , arr[20][20] , n , m , even=0 , odd= 0;
+    printf("enter the number of rows");
+    scanf("%d",&n); 
+    printf("enter the number of coloumn");
+    scanf("%d",&m);
+    printf("enter the elements");
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            scanf("%d",&arr[i][j]);
+        }
+    }
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            printf("%d \t",arr[i][j]);
+        }
+        printf("\n");
+    }
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            if(arr[i][j]%2 == 0){
+                even++ ;
+            }
+            else{
+                odd++ ; 
+            }
+        }
+    }
+    printf("the number of even elements are %d",even);
+    printf("the number of odd elements are %d",odd);
+return 0 ;
+}
+int count_positive_negative_zero_elements_1Darray(){
+     int i , j , arr[20][20] , n , m , positive=0 , negative= 0, zero = 0;
+    printf("enter the number of rows");
+    scanf("%d",&n); 
+    printf("enter the number of coloumn");
+    scanf("%d",&m);
+    printf("enter the elements");
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            scanf("%d",&arr[i][j]);
+        }
+    }
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            printf("%d \t",arr[i][j]);
+        }
+        printf("\n");
+    }
+    for(i=0 ; i<n ;i++){
+        for(j=0 ; j< m; j++){
+            if(arr[i][j]>0){
+                positive++ ;
+            }
+            else if(arr[i][j]<0){
+                negative++ ; 
+            }
+            else{
+                zero++ ; 
+            }
+        }
+    }
+    printf("the number of positive elements are %d",positive);
+    printf("the number of negative elements are %d",negative);
+    printf("the number of zero elements are %d",zero);
+return 0 ;
+}
+int sum_each_row_column_2Darray(){
+    int i , j , arr[20][20] , n , m , sum = 0;
+  
+    printf("enter the elements");
+    for(i=0 ; i<3 ;i++){
+        for(j=0 ; j< 3; j++){
+            scanf("%d",&arr[i][j]);
+        }
+    }
+    for(i=0 ; i<3 ;i++){
+        for(j=0 ; j< 3; j++){
+            printf("%d \t",arr[i][j]);
+        }
+        printf("\n");
+    }
+    for(j=0 ; j< 3; j++){
+        sum+= arr[0][j] ; 
+    }
+    printf("the sum of row 1 is %d",sum);
+    for(j=0 ; j< 3; j++){
+        sum+= arr[1][j] ; 
+    }
+    printf("the sum of row 2 is %d",sum);
+    for(j=0 ; j< 3; j++){
+        sum+= arr[2][j] ; 
+    }
+    printf("the sum of row 3 is %d",sum);
+     for(i=0 ; i< 3; i++){
+        sum+= arr[i][0] ; 
+    }
+    printf("the sum of column 1 is %d",sum);
+     for(i=0 ; i< 3; i++){
+        sum+= arr[i][1] ; 
+    }
+    printf("the sum of column 2 is %d",sum);
+     for(i=0 ; i< 3; i++){
+        sum+= arr[i][2] ; 
+    }
+    printf("the sum of column 3 is %d",sum);
+return 0 ;
 }
